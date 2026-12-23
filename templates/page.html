@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block title %}{{ page.title }} | {{ super() }}{% endblock %}
+
+{%- block main -%}
+  {%- if not page.extra?.menu -%}
+    <h1>{{ page.title }}</h1>
+    {%- if page.date %}
+      <p class="meta">
+        <time datetime="{{ page.date | date(format='%Y-%m-%d') }}">{{ page.date | date(format=config.extra?.date_format or "%Y-%m-%d") }}</time>
+        · {{ page.reading_time }} min read
+        {%- for t in page.taxonomies?.tags or [] %}
+          <a class="tag tag-{{ t | slugify }}" href="{{ get_taxonomy_url(kind="tags", term=t) }}">{{ t }}</a>
+        {%- endfor %}
+      </p>
+    {%- endif %}
+  {%- endif %}
+  {%- if config.extra?.table_of_contents?.show and not page.extra?.hide_table_of_contents and page.toc %}
+    <details {% if config.extra?.table_of_contents?.visible_on_load %}open{% endif %}>
+      <summary>{{ trans(key="table_of_contents", lang=lang) }}</summary>
+      {{ <table_of_contents toc={page.toc} max_level={config.extra?.table_of_contents?.max_level or 6} /> }}
+    </details>
+  {%- endif %}
+  <main>
+    {{ page.content | safe }}
+  </main>
+  {%- if page.date %}
+  <p class="back"><a href="{{ get_url(path="@/blog/_index.md") }}">← All writing</a></p>
+  {%- endif %}
+{%- endblock main -%}

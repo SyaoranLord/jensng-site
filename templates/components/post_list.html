@@ -1,0 +1,17 @@
+{% component post_list(posts: array, date_format: string = "%d %b, %Y", ...rest) {"doc": "Post rows: date, title, tag chips"} %}
+<ul class="blog-posts">
+  {%- for p in posts %}
+    <li>
+      <time datetime="{{ p.date | date(format='%Y-%m-%d') }}">{{ p.date | date(format=date_format) }}</time>
+      <span class="post-title">
+        <a href="{{ p.permalink }}">{{ p.title }}</a>
+        {%- for t in p.taxonomies?.tags or [] %}
+          <a class="tag tag-{{ t | slugify }}" href="{{ get_taxonomy_url(kind="tags", term=t) }}">{{ t }}</a>
+        {%- endfor %}
+      </span>
+    </li>
+  {%- else %}
+    <li>{{ trans(key="no_posts") }}</li>
+  {%- endfor %}
+</ul>
+{% endcomponent post_list %}

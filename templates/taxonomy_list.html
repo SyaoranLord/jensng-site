@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+
+{%- block main -%}
+  <main>
+    <h1>Tags</h1>
+    <p class="tag-cloud">
+      {%- for t in terms %}
+        <a class="tag tag-{{ t.name | slugify }}" href="{{ t.permalink }}">{{ t.name }} <small>{{ t.pages | length }}</small></a>
+      {%- endfor %}
+    </p>
+  </main>
+{%- endblock main -%}

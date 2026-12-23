@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+
+{% block title %}{{ config.title }} · {{ config.extra.tagline }}{% endblock %}
+
+{% block main %}
+  <main>
+    {{ section.content | safe }}
+    <h2 class="recent">Recent</h2>
+    {%- set blog = get_section(path="blog/_index.md") %}
+    {{ <post_list posts={blog.pages[:5]} /> }}
+    <p><a href="{{ get_url(path="@/blog/_index.md") }}">All writing →</a></p>
+  </main>
+{% endblock %}

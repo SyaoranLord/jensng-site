@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+
+{% block title %}404{% endblock %}
+
+{% block main %}
+  <main class="lost">
+    <h1>404</h1>
+    <p class="cat-big" aria-hidden="true">ᓚᘏᗢ</p>
+    <p>Kero looked everywhere. This page isn't here.</p>
+    <p><a href="{{ get_url(path="@/_index.md") }}">Take me home</a></p>
+  </main>
+{% endblock %}

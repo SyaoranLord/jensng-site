@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+
+{%- block main -%}
+  <main>
+    <h1>Tagged <span class="tag tag-{{ term.name | slugify }}">{{ term.name }}</span></h1>
+    {{ <post_list posts={term.pages} /> }}
+    <p><a href="{{ get_url(path="@/blog/_index.md") }}">← All writing</a></p>
+  </main>
+{%- endblock main -%}
